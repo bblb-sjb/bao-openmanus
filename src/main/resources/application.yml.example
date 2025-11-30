@@ -1,0 +1,51 @@
+openmanus:
+  llm:
+    provider: openai
+    api-key: ${OPENMANUS_LLM_API_KEY:your-api-key-here}  # 请替换为你的 API Key，或通过环境变量 OPENMANUS_LLM_API_KEY 设置
+    model: ${OPENMANUS_LLM_MODEL:qwen-max}
+    base-url: ${OPENMANUS_LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    max-tokens: ${OPENMANUS_LLM_MAX_TOKENS:4096}
+    temperature: ${OPENMANUS_LLM_TEMPERATURE:0.0}
+
+  memory:
+    # 是否启用 Redis 记忆存储（默认 false，使用内存实现）
+    redis-enabled: ${REDIS_MEMORY_ENABLED:false}
+    # 对话历史过期时间（天）
+    conversation-ttl-days: ${REDIS_CONVERSATION_TTL_DAYS:7}
+    # 最大消息数量限制
+    max-messages: ${OPENMANUS_MEMORY_MAX_MESSAGES:100}
+
+    # Vision 模型配置（可选）
+    vision:
+      provider: ${OPENMANUS_VISION_PROVIDER:openai}  # 用于图像处理的模型
+      api-key: ${OPENMANUS_VISION_API_KEY:your-vision-api-key-here}
+      model: ${OPENMANUS_VISION_MODEL:qwen-max}  # 例如：qwen-plus, gpt-4o
+      base-url: ${OPENMANUS_VISION_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+      max-tokens: ${OPENMANUS_VISION_MAX_TOKENS:4096}
+      temperature: ${OPENMANUS_VISION_TEMPERATURE:0.0}
+
+  # 浏览器配置 - 对应 Python: [browser]
+  browser:
+    headless: false
+    disable-security: true
+    max-content-length: 2000
+
+  # Agent 配置
+  agent:
+    max-steps: 20
+    workspace-root: "./workspace"
+
+# Spring Boot 日志配置
+logging:
+  level:
+    "[com.openmanus]": INFO
+    root: INFO
+
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3000ms
+
